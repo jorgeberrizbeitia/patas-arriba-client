@@ -39,7 +39,7 @@ function EventList() {
   return (
     <>
 
-      <Typography variant="h4" gutterBottom>¡Bienvenido!<br />Aquí verás todos los eventos</Typography>
+      <Typography variant="h4" gutterBottom>Aquí verás todos los eventos</Typography>
 
       <br />
 
