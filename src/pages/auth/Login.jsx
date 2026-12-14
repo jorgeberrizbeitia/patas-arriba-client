@@ -135,7 +135,7 @@ function Login() {
           required
           error={password.hasUserInteracted && password.error !== null}
           helperText={password.error}
-          InputProps={{
+          slotProps={{ input: {
             endAdornment: (
               <InputAdornment position="end">
                 <IconButton
@@ -148,7 +148,7 @@ function Login() {
                 </IconButton>
               </InputAdornment>
             ),
-          }}
+          } }}
         />
 
         <LoadingButton loading={isSending} variant="contained" type="submit" disabled={!canSubmit}>

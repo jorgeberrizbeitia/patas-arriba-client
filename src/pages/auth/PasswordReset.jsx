@@ -148,7 +148,7 @@ function PasswordReset() {
           required
           error={password.hasUserInteracted && password.error !== null}
           helperText={password.error}
-          InputProps={{
+          slotProps={{ input: {
             endAdornment: (
               <InputAdornment position="end">
                 <IconButton
@@ -161,7 +161,7 @@ function PasswordReset() {
                 </IconButton>
               </InputAdornment>
             ),
-          }}
+          } }}
         />
 
         <IconTextField
@@ -176,7 +176,7 @@ function PasswordReset() {
             confirmPassword.hasUserInteracted && confirmPassword.error !== null
           }
           helperText={confirmPassword.error}
-          InputProps={{
+          slotProps={{ input: {
             endAdornment: (
               <InputAdornment position="end">
                 <IconButton
@@ -189,7 +189,7 @@ function PasswordReset() {
                 </IconButton>
               </InputAdornment>
             ),
-          }}
+          } }}
         />
 
         <LoadingButton loading={isSending} variant="contained" type="submit" disabled={!canSubmit}>

@@ -51,9 +51,9 @@ function UpdateSingleField({value, setPropertyToEdit, propertyToEdit}) {
         onChange={(e) => setInput({value: e.target.value, error: null})}
         error={input.error !== null}
         helperText={input.error}
-        InputProps={{
+        slotProps={{ input: {
           endAdornment: isUpdating && <CircularProgress size={35} />,
-        }}
+        } }}
       />
       <Box>
         <IconButton color={"success"} onClick={handleSubmit} disabled={isUpdating}>

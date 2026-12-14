@@ -313,7 +313,7 @@ function Signup() {
           required
           error={password.hasUserInteracted && password.error !== null}
           helperText={password.error}
-          InputProps={{
+          slotProps={{ input: {
             endAdornment: (
               <InputAdornment position="end">
                 <IconButton
@@ -326,7 +326,7 @@ function Signup() {
                 </IconButton>
               </InputAdornment>
             ),
-          }}
+          } }}
         />
 
         <IconTextField
@@ -341,7 +341,7 @@ function Signup() {
             confirmPassword.hasUserInteracted && confirmPassword.error !== null
           }
           helperText={confirmPassword.error}
-          InputProps={{
+          slotProps={{ input: {
             endAdornment: (
               <InputAdornment position="end">
                 <IconButton
@@ -354,7 +354,7 @@ function Signup() {
                 </IconButton>
               </InputAdornment>
             ),
-          }}
+          } }}
         />
 
         <LoadingButton loading={isSending} variant="contained" type="submit" disabled={!canSubmit}>
