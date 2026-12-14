@@ -11,6 +11,11 @@ import TextField from "@mui/material/TextField";
 import MenuItem from "@mui/material/MenuItem";
 import Button from "@mui/material/Button";
 import Alert from "@mui/material/Alert";
+import TitleOutlinedIcon from "@mui/icons-material/TitleOutlined";
+import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
+import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
+import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
+import IconTextField from "@components/ui/IconTextField";
 
 function EventEditForm({ event }) {
   const navigate = useNavigate();
@@ -177,22 +182,20 @@ function EventEditForm({ event }) {
         {EVENT_CATEGORIES.map(c => <MenuItem key={c.value} value={c.value}>{c.label}</MenuItem>)}
       </TextField>
 
-      <TextField
+      <IconTextField
         label="Título"
-        variant="outlined"
-        fullWidth
+        icon={<TitleOutlinedIcon />}
         value={title.value}
         onChange={handleTitle}
         margin="normal"
         required
-        error={title.hasUserInteracted && title.error !== null} // can display and any error exists
+        error={title.hasUserInteracted && title.error !== null}
         helperText={title.error}
       />
 
-      <TextField
+      <IconTextField
         label="Lugar"
-        variant="outlined"
-        fullWidth
+        icon={<PlaceOutlinedIcon />}
         value={location.value}
         onChange={handleLocation}
         margin="normal"
@@ -201,32 +204,27 @@ function EventEditForm({ event }) {
         helperText={location.error}
       />
 
-      <TextField
+      <IconTextField
         label="Fecha"
-        variant="outlined"
-        fullWidth
+        icon={<CalendarTodayOutlinedIcon />}
         value={new Date(date.value).toISOString().split("T")[0]}
-        //* input requires specific format YYYY-MM-DD
         onChange={handleDate}
         margin="normal"
         type="date"
         required
         error={date.hasUserInteracted && date.error !== null}
-        // helperText={date.error}
         InputLabelProps={{ shrink: true }}
       />
 
-      <TextField
+      <IconTextField
         label="Hora"
-        variant="outlined"
-        fullWidth
+        icon={<AccessTimeOutlinedIcon />}
         value={time.value}
         onChange={handleTime}
         margin="normal"
         type="time"
         required
         error={time.hasUserInteracted && time.error !== null}
-        // helperText={time.error}
         InputLabelProps={{ shrink: true }}
       />
 

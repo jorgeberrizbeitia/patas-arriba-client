@@ -6,11 +6,15 @@ import GoBack from "@components/navigation/GoBack";
 
 // MUI Components
 import Box from "@mui/material/Box";
-import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import Alert from '@mui/material/Alert';
-import CardMedia from "@mui/material/CardMedia";
+import EventSeatOutlinedIcon from "@mui/icons-material/EventSeatOutlined";
+import DirectionsCarOutlinedIcon from "@mui/icons-material/DirectionsCarOutlined";
+import PaletteOutlinedIcon from "@mui/icons-material/PaletteOutlined";
+import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
+import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
+import IconTextField from "@components/ui/IconTextField";
 
 function CarGroupCreate() {
 
@@ -106,9 +110,9 @@ function CarGroupCreate() {
 
       <Alert severity="info" sx={{my: 1}}>Todos los campos se pueden modificar luego</Alert>
 
-      <TextField
+      <IconTextField
         label="Plazas disponibles"
-        variant="outlined"
+        icon={<EventSeatOutlinedIcon />}
         value={roomAvailable.value}
         onChange={handleRoomAvailable}
         margin="normal"
@@ -118,51 +122,47 @@ function CarGroupCreate() {
         helperText={roomAvailable.error}
       />
 
-      <TextField
+      <IconTextField
         label="Marca y modelo del coche"
-        variant="outlined"
+        icon={<DirectionsCarOutlinedIcon />}
         value={carBrand.value}
         onChange={handleCarBrand}
         margin="normal"
-        type="text"
         required
         error={carBrand.hasUserInteracted && carBrand.error !== null}
         helperText={carBrand.error}
       />
 
-      <TextField
+      <IconTextField
         label="Color del coche"
-        variant="outlined"
+        icon={<PaletteOutlinedIcon />}
         value={carColor.value}
         onChange={handleCarColor}
         margin="normal"
-        type="text"
         required
         error={carColor.hasUserInteracted && carColor.error !== null}
         helperText={carColor.error}
       />
 
-      <TextField
+      <IconTextField
         label="Dirección de recogida"
-        variant="outlined"
+        icon={<PlaceOutlinedIcon />}
         value={pickupLocation.value}
         onChange={handlePickupLocation}
         margin="normal"
         required
         error={pickupLocation.hasUserInteracted && pickupLocation.error !== null}
-        // helperText={pickupLocation.error}
       />
 
-      <TextField
+      <IconTextField
         label="Hora de recogida"
-        variant="outlined"
+        icon={<AccessTimeOutlinedIcon />}
         value={pickupTime.value}
         onChange={handlePickupTime}
         margin="normal"
         type="time"
         required
         error={pickupTime.hasUserInteracted && pickupTime.error !== null}
-        // helperText={pickupTime.error}
         helperText="La fecha será la del evento"
         InputLabelProps={{ shrink: true }}
       />

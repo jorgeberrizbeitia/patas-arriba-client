@@ -1,4 +1,3 @@
-import logo from "@assets/images/logo.png";
 import { useState, useEffect, useContext } from "react";
 import validateField from "@utils/validateField";
 import service from "@service/config";
@@ -6,7 +5,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "@context/auth.context";
 
 import Box from "@mui/material/Box";
-import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from "@mui/material/InputAdornment";
@@ -14,7 +12,10 @@ import IconButton from "@mui/material/IconButton";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import Alert from "@mui/material/Alert";
+import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import GoBack from "@components/navigation/GoBack";
+import IconTextField from "@components/ui/IconTextField";
 
 function Login() {
   const navigate = useNavigate();
@@ -113,30 +114,28 @@ function Login() {
           Acceso
         </Typography>
 
-        <TextField
+        <IconTextField
           label="Correo Electronico o Nombre de Usuario"
-          variant="outlined"
+          icon={<AccountCircleOutlinedIcon />}
           value={credential.value}
           onChange={handleCredential}
-          sx={{ width: "100%" }}
           margin="normal"
           required
-          error={credential.hasUserInteracted && credential.error !== null} // can display and any error exists
+          error={credential.hasUserInteracted && credential.error !== null}
           helperText={credential.error}
         />
 
-        <TextField
+        <IconTextField
           label="Contraseña"
           type={showPassword ? "text" : "password"}
-          variant="outlined"
+          icon={<LockOutlinedIcon />}
           value={password.value}
           onChange={handlePassword}
           margin="normal"
-          fullWidth
           required
           error={password.hasUserInteracted && password.error !== null}
           helperText={password.error}
-          InputProps={{
+          slotProps={{ input: {
             endAdornment: (
               <InputAdornment position="end">
                 <IconButton
@@ -149,7 +148,7 @@ function Login() {
                 </IconButton>
               </InputAdornment>
             ),
-          }}
+          } }}
         />
 
         <LoadingButton loading={isSending} variant="contained" type="submit" disabled={!canSubmit}>

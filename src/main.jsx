@@ -14,6 +14,13 @@ import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
 
 const theme = createTheme({
+  components: {
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: { borderRadius: "20px" },
+      },
+    },
+  },
   typography: {
     h1: {
       fontSize: '2rem', 
