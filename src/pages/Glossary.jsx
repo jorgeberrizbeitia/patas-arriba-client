@@ -9,7 +9,7 @@ import Button from "@mui/material/Button";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import SearchIcon from "@mui/icons-material/Search";
-import FormField from "@components/ui/FormField";
+import IconTextField from "@components/ui/IconTextField";
 
 import glossary from "@data/glossary.es.yaml";
 
@@ -55,7 +55,7 @@ function Glossary() {
         </Typography>
       </Box>
 
-      <FormField
+      <IconTextField
         size="small"
         placeholder={label.searchPlaceholder}
         icon={<SearchIcon />}

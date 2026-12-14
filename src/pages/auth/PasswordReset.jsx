@@ -9,7 +9,7 @@ import IconButton from "@mui/material/IconButton";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
-import FormField from "@components/ui/FormField";
+import IconTextField from "@components/ui/IconTextField";
 
 import validateField from "@utils/validateField";
 import GoBack from "@components/navigation/GoBack";
@@ -138,7 +138,7 @@ function PasswordReset() {
         onSubmit={handleSubmit}
       >
 
-        <FormField
+        <IconTextField
           label="Contraseña"
           type={showPassword ? "text" : "password"}
           icon={<LockOutlinedIcon />}
@@ -164,7 +164,7 @@ function PasswordReset() {
           }}
         />
 
-        <FormField
+        <IconTextField
           label="Confirmar Contraseña"
           type={showPassword ? "text" : "password"}
           icon={<LockOutlinedIcon />}

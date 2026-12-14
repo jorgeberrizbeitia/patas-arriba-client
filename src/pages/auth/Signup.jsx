@@ -17,7 +17,7 @@ import AlternateEmailIcon from "@mui/icons-material/AlternateEmail";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
-import FormField from "@components/ui/FormField";
+import IconTextField from "@components/ui/IconTextField";
 
 import { useEffect, useState } from "react";
 import service from "@service/config";
@@ -236,7 +236,7 @@ function Signup() {
           Registro
         </Typography>
 
-        <FormField
+        <IconTextField
           label="Correo Electronico"
           icon={<MailOutlinedIcon />}
           value={email.value}
@@ -247,7 +247,7 @@ function Signup() {
           helperText={email.error}
         />
 
-        <FormField
+        <IconTextField
           label="Nombre de Usuario"
           icon={<AlternateEmailIcon />}
           value={username.value}
@@ -258,7 +258,7 @@ function Signup() {
           helperText={username.error}
         />
 
-        <FormField
+        <IconTextField
           label="Nombre Completo"
           icon={<PersonOutlinedIcon />}
           value={fullName.value}
@@ -289,7 +289,7 @@ function Signup() {
 
           {/* //TODO. Make it a button with flags, then it will update the code on a box on the side */}
 
-          <FormField
+          <IconTextField
             label="Número de Móvil"
             icon={<PhoneOutlinedIcon />}
             value={phoneNumber.value}
@@ -303,7 +303,7 @@ function Signup() {
 
         <Alert severity="warning">Tu número telefónico podrá ser compartido con otros voluntarios para ponerse en contacto al organizar eventos o grupos de coche</Alert>
 
-        <FormField
+        <IconTextField
           label="Contraseña"
           type={showPassword ? "text" : "password"}
           icon={<LockOutlinedIcon />}
@@ -329,7 +329,7 @@ function Signup() {
           }}
         />
 
-        <FormField
+        <IconTextField
           label="Confirmar Contraseña"
           type={showPassword ? "text" : "password"}
           icon={<LockOutlinedIcon />}

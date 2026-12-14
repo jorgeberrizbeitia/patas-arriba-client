@@ -1,7 +1,7 @@
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
 
-function FormField({ icon, InputProps = {}, sx, ...props }) {
+function IconTextField({ icon, InputProps = {}, sx, ...props }) {
   const isDateOrTime = props.type === "date" || props.type === "time";
 
   return (
@@ -25,4 +25,4 @@ function FormField({ icon, InputProps = {}, sx, ...props }) {
   );
 }
 
-export default FormField;
+export default IconTextField;

@@ -15,7 +15,7 @@ import TitleOutlinedIcon from "@mui/icons-material/TitleOutlined";
 import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
-import FormField from "@components/ui/FormField";
+import IconTextField from "@components/ui/IconTextField";
 
 function EventEditForm({ event }) {
   const navigate = useNavigate();
@@ -182,7 +182,7 @@ function EventEditForm({ event }) {
         {EVENT_CATEGORIES.map(c => <MenuItem key={c.value} value={c.value}>{c.label}</MenuItem>)}
       </TextField>
 
-      <FormField
+      <IconTextField
         label="Título"
         icon={<TitleOutlinedIcon />}
         value={title.value}
@@ -193,7 +193,7 @@ function EventEditForm({ event }) {
         helperText={title.error}
       />
 
-      <FormField
+      <IconTextField
         label="Lugar"
         icon={<PlaceOutlinedIcon />}
         value={location.value}
@@ -204,7 +204,7 @@ function EventEditForm({ event }) {
         helperText={location.error}
       />
 
-      <FormField
+      <IconTextField
         label="Fecha"
         icon={<CalendarTodayOutlinedIcon />}
         value={new Date(date.value).toISOString().split("T")[0]}
@@ -216,7 +216,7 @@ function EventEditForm({ event }) {
         InputLabelProps={{ shrink: true }}
       />
 
-      <FormField
+      <IconTextField
         label="Hora"
         icon={<AccessTimeOutlinedIcon />}
         value={time.value}

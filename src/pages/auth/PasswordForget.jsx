@@ -6,7 +6,7 @@ import Typography from "@mui/material/Typography";
 import LoadingButton from '@mui/lab/LoadingButton';
 import Alert from "@mui/material/Alert";
 import MailOutlinedIcon from "@mui/icons-material/MailOutlined";
-import FormField from "@components/ui/FormField";
+import IconTextField from "@components/ui/IconTextField";
 
 import validateField from "@utils/validateField";
 import GoBack from "@components/navigation/GoBack";
@@ -90,7 +90,7 @@ function PasswordForget() {
           Indica el correo electrónico de tu usuario. Ahí serán enviadas las instrucciones de recuperación de contraseña.
         </Typography>
 
-        <FormField
+        <IconTextField
           label="Correo Electronico"
           icon={<MailOutlinedIcon />}
           value={email.value}

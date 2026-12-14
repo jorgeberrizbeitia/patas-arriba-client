@@ -9,7 +9,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Alert from "@mui/material/Alert";
 import NotesOutlinedIcon from "@mui/icons-material/NotesOutlined";
-import FormField from "@components/ui/FormField";
+import IconTextField from "@components/ui/IconTextField";
 
 function EventDescriptionForm({ event }) {
 
@@ -52,7 +52,7 @@ function EventDescriptionForm({ event }) {
 
       <Alert severity="info">Añade aqui información adicional sobre la organización del evento. Puedes agregar cualquier cantidad de texto y será visible a todos los participantes.</Alert>
 
-      <FormField
+      <IconTextField
         label="Info organización del evento"
         icon={<NotesOutlinedIcon />}
         multiline

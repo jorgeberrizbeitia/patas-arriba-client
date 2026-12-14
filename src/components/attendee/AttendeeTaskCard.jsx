@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Box from "@mui/material/Box";
 import Typography from '@mui/material/Typography'
 import UserIcon from "../user/UserIcon";
-import FormField from "@components/ui/FormField";
+import IconTextField from "@components/ui/IconTextField";
 import { useState } from "react";
 import service from "@service/config";
 
@@ -51,7 +51,7 @@ function AttendeeTaskCard({attendee, setAttendees}) {
      <Box width="75px" overflow="hidden" display="flex">
       <UserIcon user={user} size="small" caption/>
      </Box>
-      <FormField
+      <IconTextField
         fullWidth
         sx={{ml: 1}}
         label="Tarea"

@@ -15,7 +15,7 @@ import Alert from "@mui/material/Alert";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import GoBack from "@components/navigation/GoBack";
-import FormField from "@components/ui/FormField";
+import IconTextField from "@components/ui/IconTextField";
 
 function Login() {
   const navigate = useNavigate();
@@ -114,7 +114,7 @@ function Login() {
           Acceso
         </Typography>
 
-        <FormField
+        <IconTextField
           label="Correo Electronico o Nombre de Usuario"
           icon={<AccountCircleOutlinedIcon />}
           value={credential.value}
@@ -125,7 +125,7 @@ function Login() {
           helperText={credential.error}
         />
 
-        <FormField
+        <IconTextField
           label="Contraseña"
           type={showPassword ? "text" : "password"}
           icon={<LockOutlinedIcon />}

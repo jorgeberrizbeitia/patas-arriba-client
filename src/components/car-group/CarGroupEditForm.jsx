@@ -11,7 +11,7 @@ import DirectionsCarOutlinedIcon from "@mui/icons-material/DirectionsCarOutlined
 import PaletteOutlinedIcon from "@mui/icons-material/PaletteOutlined";
 import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
 import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
-import FormField from "@components/ui/FormField";
+import IconTextField from "@components/ui/IconTextField";
 
 function CarGroupEditForm({carGroup}) {
 
@@ -94,7 +94,7 @@ function CarGroupEditForm({carGroup}) {
 
     <Box component="form" noValidate autoComplete="on" display="flex" flexDirection="column" width="100%">
 
-      <FormField
+      <IconTextField
         label="Plazas disponibles"
         icon={<EventSeatOutlinedIcon />}
         value={roomAvailable.value}
@@ -106,7 +106,7 @@ function CarGroupEditForm({carGroup}) {
         helperText={roomAvailable.error}
       />
 
-      <FormField
+      <IconTextField
         label="Marca y modelo del coche"
         icon={<DirectionsCarOutlinedIcon />}
         value={carBrand.value}
@@ -117,7 +117,7 @@ function CarGroupEditForm({carGroup}) {
         helperText={carBrand.error}
       />
 
-      <FormField
+      <IconTextField
         label="Color del coche"
         icon={<PaletteOutlinedIcon />}
         value={carColor.value}
@@ -128,7 +128,7 @@ function CarGroupEditForm({carGroup}) {
         helperText={carColor.error}
       />
 
-      <FormField
+      <IconTextField
         label="Dirección de recogida"
         icon={<PlaceOutlinedIcon />}
         value={pickupLocation.value}
@@ -138,7 +138,7 @@ function CarGroupEditForm({carGroup}) {
         error={pickupLocation.hasUserInteracted && pickupLocation.error !== null}
       />
 
-      <FormField
+      <IconTextField
         label="Hora de recogida"
         icon={<AccessTimeOutlinedIcon />}
         value={pickupTime.value}

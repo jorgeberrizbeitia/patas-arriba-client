@@ -1,9 +1,9 @@
 import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined'
-import FormField from '@components/ui/FormField'
+import IconTextField from '@components/ui/IconTextField'
 
 function UserSearch({searchQuery, setSearchQuery}) {
   return (
-    <FormField
+    <IconTextField
       placeholder='busca un usuario aqui...'
       icon={<SearchOutlinedIcon />}
       value={searchQuery}

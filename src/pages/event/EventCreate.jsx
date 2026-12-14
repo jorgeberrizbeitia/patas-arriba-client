@@ -10,7 +10,7 @@ import TitleOutlinedIcon from "@mui/icons-material/TitleOutlined";
 import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
-import FormField from "@components/ui/FormField";
+import IconTextField from "@components/ui/IconTextField";
 
 import { useEffect, useState } from "react";
 import service from "@service/config";
@@ -185,7 +185,7 @@ function EventCreate() {
         {EVENT_CATEGORIES.map(c => <MenuItem key={c.value} value={c.value}>{c.label}</MenuItem>)}
       </TextField>
 
-      <FormField
+      <IconTextField
         label="Título"
         icon={<TitleOutlinedIcon />}
         value={title.value}
@@ -196,7 +196,7 @@ function EventCreate() {
         helperText={title.error}
       />
 
-      <FormField
+      <IconTextField
         label="Lugar"
         icon={<PlaceOutlinedIcon />}
         value={location.value}
@@ -207,7 +207,7 @@ function EventCreate() {
         helperText={location.error}
       />
 
-      <FormField
+      <IconTextField
         label="Fecha"
         icon={<CalendarTodayOutlinedIcon />}
         value={date.value}
@@ -219,7 +219,7 @@ function EventCreate() {
         InputLabelProps={{ shrink: true }}
       />
 
-      <FormField
+      <IconTextField
         label="Hora"
         icon={<AccessTimeOutlinedIcon />}
         value={time.value}
