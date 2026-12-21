@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import service from "@service/config";
 import Loading from "@components/ui/Loading";
@@ -10,6 +10,8 @@ import Typography from "@mui/material/Typography";
 
 import { useNavigate } from "react-router-dom";
 
+const EVENT_BATCH_SIZE = 20;
+
 function EventList() {
 
   const navigate = useNavigate()
@@ -17,9 +19,12 @@ function EventList() {
   const [isLoading, setIsLoading] = useState(true);
   const [events, setEvents] = useState([]);
   const [timeFrame, setTimeFrame] = useState("upcoming");
+  const [hasLoadedAllEvents, setHasLoadedAllEvents] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(EVENT_BATCH_SIZE);
+  const loadMoreRef = useRef(null);
 
   useEffect(() => {
-    service.get("/event")
+    service.get(`/event?upcoming=true`)
       .then(response => {
         setEvents(response.data);
         setIsLoading(false);
@@ -32,9 +37,43 @@ function EventList() {
   today.setHours(0, 0, 0, 0);
   //* Above will include events for the same day. FE and BE won't allow them to join if they are in the last a few hours.
 
+  const handleTimeFrameChange = (_, value) => {
+    if (!value) return;
+
+    setTimeFrame(value);
+    setVisibleCount(EVENT_BATCH_SIZE);
+
+    if (value === "past" && !hasLoadedAllEvents) {
+      setIsLoading(true);
+      service.get(`/event`)
+        .then(response => {
+          setEvents(response.data);
+          setHasLoadedAllEvents(true);
+          setIsLoading(false);
+        })
+        .catch(() => navigate("/server-error"));
+    }
+  };
+
   const eventsToDisplay = timeFrame === "upcoming"
     ? events.filter((event) => new Date(event.date) >= today)
     : events.filter((event) => new Date(event.date) < today).reverse();
+  const totalEvents = eventsToDisplay.length;
+  const visibleEvents = eventsToDisplay.slice(0, visibleCount);
+
+  useEffect(() => {
+    const sentinel = loadMoreRef.current;
+    if (!sentinel || isLoading || visibleCount >= totalEvents) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisibleCount((count) => Math.min(count + EVENT_BATCH_SIZE, totalEvents));
+      }
+    });
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [isLoading, totalEvents, visibleCount]);
 
   return (
     <>
@@ -48,7 +87,7 @@ function EventList() {
         exclusive
         fullWidth
         size="small"
-        onChange={(_, v) => v && setTimeFrame(v)}
+        onChange={handleTimeFrameChange}
         sx={{
           mb: 2,
           borderRadius: '12px',
@@ -68,7 +107,11 @@ function EventList() {
         <ToggleButton value="past">Pasados</ToggleButton>
       </ToggleButtonGroup>
 
-      {isLoading ? <Loading /> : eventsToDisplay.map((event) => <EventCard key={event._id} event={event}/>)}
+      {isLoading ? <Loading /> : visibleEvents.map((event) => <EventCard key={event._id} event={event}/>)}
+
+      {!isLoading && visibleCount < totalEvents && (
+        <div ref={loadMoreRef} style={{ height: 1 }} />
+      )}
 
       {!isLoading && eventsToDisplay.length === 0 && (
         <Typography>No se han encontrado eventos</Typography>
