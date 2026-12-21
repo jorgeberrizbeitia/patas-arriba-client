@@ -1,11 +1,10 @@
-import CardHeader from "@mui/material/CardHeader"
 import SaveIcon from '@mui/icons-material/Save';
 import IconButton from '@mui/material/IconButton'
 import { useNavigate } from "react-router-dom";
 import Box from "@mui/material/Box";
 import Typography from '@mui/material/Typography'
 import UserIcon from "../user/UserIcon";
-import TextField from '@mui/material/TextField'
+import IconTextField from "@components/ui/IconTextField";
 import { useState } from "react";
 import service from "@service/config";
 
@@ -52,10 +51,9 @@ function AttendeeTaskCard({attendee, setAttendees}) {
      <Box width="75px" overflow="hidden" display="flex">
       <UserIcon user={user} size="small" caption/>
      </Box>
-      <TextField
+      <IconTextField
         fullWidth
         sx={{ml: 1}}
-        InputLabelProps={{ shrink: true }}
         label="Tarea"
         value={task.value}
         onChange={handleTask}

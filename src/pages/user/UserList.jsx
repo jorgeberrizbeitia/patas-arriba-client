@@ -2,6 +2,7 @@ import UserCard from '@components/user/UserCard'
 import Loading from '@components/ui/Loading'
 import service from '@service/config'
 import { useEffect, useState } from 'react'
+import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import { useNavigate } from 'react-router-dom'
 import UserSearch from '@components/user/UserSearch'
@@ -64,8 +65,8 @@ function UserList() {
 
       <UserSearch searchQuery={searchQuery} setSearchQuery={setSearchQuery}/>
 
-      <br />
-      
+      <Box sx={{ mt: 2 }} />
+
       {allowedUsers}
 
     </>

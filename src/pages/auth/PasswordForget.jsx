@@ -2,10 +2,11 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom"
 
 import Box from "@mui/material/Box";
-import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import LoadingButton from '@mui/lab/LoadingButton';
 import Alert from "@mui/material/Alert";
+import MailOutlinedIcon from "@mui/icons-material/MailOutlined";
+import IconTextField from "@components/ui/IconTextField";
 
 import validateField from "@utils/validateField";
 import GoBack from "@components/navigation/GoBack";
@@ -89,15 +90,14 @@ function PasswordForget() {
           Indica el correo electrónico de tu usuario. Ahí serán enviadas las instrucciones de recuperación de contraseña.
         </Typography>
 
-        <TextField
+        <IconTextField
           label="Correo Electronico"
-          variant="outlined"
+          icon={<MailOutlinedIcon />}
           value={email.value}
           onChange={handleEmail}
-          fullWidth
           margin="normal"
           required
-          error={email.hasUserInteracted && email.error !== null} // can display and any error exists
+          error={email.hasUserInteracted && email.error !== null}
           helperText={email.error}
         />
 

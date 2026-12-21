@@ -3,14 +3,13 @@ import Typography from "@mui/material/Typography";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
-import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
 import Button from "@mui/material/Button";
-import InputAdornment from "@mui/material/InputAdornment";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import SearchIcon from "@mui/icons-material/Search";
+import IconTextField from "@components/ui/IconTextField";
 
 import glossary from "@data/glossary.es.yaml";
 
@@ -56,21 +55,12 @@ function Glossary() {
         </Typography>
       </Box>
 
-      <TextField
-        fullWidth
+      <IconTextField
         size="small"
         placeholder={label.searchPlaceholder}
+        icon={<SearchIcon />}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        slotProps={{
-          input: {
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon />
-              </InputAdornment>
-            ),
-          },
-        }}
         sx={{ mb: 2, mt: 1 }}
       />
 

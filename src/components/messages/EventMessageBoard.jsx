@@ -4,7 +4,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import List from '@mui/material/List';
 
-import TextField from '@mui/material/TextField';
+import IconTextField from '@components/ui/IconTextField';
 import Typography from '@mui/material/Typography';
 import service from '@service/config';
 import { AuthContext } from '@context/auth.context';
@@ -173,16 +173,14 @@ function EventMessageBoard({eventOrCarGroup, messages, setMessages, type}) {
       </Box>
 
       <Box display="flex" alignItems="center" sx={{width: "100%", pt: 1}}>
-        <TextField
+        <IconTextField
           label="Escribe un mensaje"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          variant="outlined"
           inputProps={{ maxLength: 300 }}
           multiline
           rows={1}
-          margin="normal"
-          sx={{width: "80%", m: 0}}
+          sx={{width: "80%"}}
         />
 
         <Button 
