@@ -60,28 +60,28 @@ function EventManage() {
 
       <br />
 
-      <Box display="flex" flexDirection="row" justifyContent="space-evenly" paddingBottom={2}>
-        
-        {event.hasCarOrganization && <Button 
-          onClick={() => setManageType(1)} 
-          variant={manageType === 1 ? "contained" : "outlined"} 
-          color="info" 
-          sx={{width: "32%", height: 60}}
-        > Participantes por coches</Button>}
+      <Box width="100%" display="flex" flexDirection="column" gap={1} pb={2}>
 
-        {event.hasTaskAssignments && <Button 
-          onClick={() => setManageType(2)} 
-          variant={manageType === 2 ? "contained" : "outlined"} 
-          color="info" 
-          sx={{width: "32%", height: 60}}
-        > Asignar tareas</Button>}
-
-        <Button 
-          onClick={() => setManageType(3)} 
-          variant={manageType === 3 ? "contained" : "outlined"} 
+        {event.hasCarOrganization && <Button
+          fullWidth
+          onClick={() => setManageType(1)}
+          variant={manageType === 1 ? "contained" : "outlined"}
           color="info"
-          sx={{width: "32%", height: 60}}
-        > Marcar asistencia</Button>
+        >Participantes por coches</Button>}
+
+        {event.hasTaskAssignments && <Button
+          fullWidth
+          onClick={() => setManageType(2)}
+          variant={manageType === 2 ? "contained" : "outlined"}
+          color="info"
+        >Asignar tareas</Button>}
+
+        <Button
+          fullWidth
+          onClick={() => setManageType(3)}
+          variant={manageType === 3 ? "contained" : "outlined"}
+          color="info"
+        >Marcar asistencia</Button>
 
       </Box>
 

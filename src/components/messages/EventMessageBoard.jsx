@@ -183,12 +183,12 @@ function EventMessageBoard({eventOrCarGroup, messages, setMessages, type}) {
           sx={{width: "80%"}}
         />
 
-        <Button 
-          variant="contained" 
-          disabled={isSending} 
-          onClick={handleSubmit} 
+        <Button
+          variant="contained"
+          disabled={isSending}
+          onClick={handleSubmit}
           size='medium'
-          sx={{width: "80px", height: "55px", ml: 1}}
+          sx={{ml: 1, px: 2.5, alignSelf: "stretch"}}
         >Enviar</Button>
       </Box>
 

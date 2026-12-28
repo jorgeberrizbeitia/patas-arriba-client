@@ -84,11 +84,12 @@ function CarGroupSearch () {
           />
         )}
         <Button
+            fullWidth
             variant="contained"
             disabled={!selectedCarGroupId}
             onClick={handleJoinCarGroup}
             sx={{mt: 2}}
-          >{selectedCarGroupId ? "Unete al grupo de coche!" : "Selecciona un grupo de coche"}</Button>
+          >{selectedCarGroupId ? "Unete al grupo de coche" : "Selecciona un grupo de coche"}</Button>
       </>}
       
 

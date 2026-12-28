@@ -26,6 +26,7 @@ function EventLeaveButton({handleLeaveEvent, event, isSending}) {
       <hr />
 
       <Button
+        fullWidth
         variant="outlined"
         color="error"
         onClick={handleShowLeaveCard}

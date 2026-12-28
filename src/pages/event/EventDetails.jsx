@@ -24,7 +24,7 @@ import CarGroupCollapse from "@components/car-group/CarGroupCollapse";
 
 function EventDetails() {
 
-  const { loggedUserId, isOrganizerOrAdmin, isAdmin } = useContext(AuthContext)
+  const { loggedUserId, isAdmin } = useContext(AuthContext)
   const navigate = useNavigate()
 
   const { eventId } = useParams() 
@@ -122,16 +122,17 @@ function EventDetails() {
       <EventCard event={event} fromDetails totalRoomAvailableInCarGroups={totalRoomAvailableInCarGroups}/>
 
       {(isAdmin || loggedUserId == event.owner._id) && <>
-        <Button 
+        <Button
+          fullWidth
           variant="contained"
-          color="primary" 
+          color="primary"
           onClick={() => navigate(`/event/${event._id}/manage`)}
-          > Gestiona los participantes</Button>
+        >Gestiona los participantes</Button>
           <hr />
       </>}
 
-      {!userAttendee && !isEventInThePast && <LoadingButton loading={isSending} variant="contained" onClick={handleJoinEvent} disabled={event.status === "closed" || event.status === "cancelled" || isEventInThePast}>
-        {event.status === "open" && "¡Unete al evento!"}
+      {!userAttendee && !isEventInThePast && <LoadingButton fullWidth loading={isSending} variant="contained" onClick={handleJoinEvent} disabled={event.status === "closed" || event.status === "cancelled" || isEventInThePast}>
+        {event.status === "open" && "Unete al evento"}
         {event.status === "closed" && "Evento cerrado"}
         {event.status === "cancelled" && "Evento cancelado"}
       </LoadingButton>}
