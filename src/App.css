@@ -42,6 +42,12 @@ hr {
   font-size: 0.75rem !important;
   border-radius: 12px !important;
   border: 1px solid color-mix(in srgb, currentColor 35%, transparent) !important;
+  text-align: left !important;
+}
+
+.MuiAlert-icon {
+  align-self: flex-start !important;
+  padding-top: 10px !important;
 }
 
 .MuiButton-containedSizeSmall, .MuiButton-outlinedSizeSmall, .MuiButton-textSizeSmall {

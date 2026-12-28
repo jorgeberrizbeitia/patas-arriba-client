@@ -151,7 +151,7 @@ function EventMessageBoard({eventOrCarGroup, messages, setMessages, type}) {
         </IconButton>
       </Box>
 
-      <Alert severity='info' sx={{textAlign: "start"}}>Si tienes alguna duda, envía un mensaje y {type === "event" ? "alguno de los organizadores o participantes" : "el dueño del coche u otro pasajero"} te responderá. Recuerda refrescar o volver luego a la página para ver las respuestas.</Alert>
+      <Alert severity='info'>Si tienes alguna duda, envía un mensaje y {type === "event" ? "alguno de los organizadores o participantes" : "el dueño del coche u otro pasajero"} te responderá. Recuerda refrescar o volver luego a la página para ver las respuestas.</Alert>
 
       <List ref={listRef} sx={{ mt: 1.5, height: 300, overflowY: 'auto', overflowX: "hidden", bgcolor: 'primary.lighterSaturation', borderRadius: 2, border: '1.5px solid', borderColor: 'primary.lighter', width: "100%"}}>
         <Box>
