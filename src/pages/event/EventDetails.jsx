@@ -131,8 +131,8 @@ function EventDetails() {
           <hr />
       </>}
 
-      {!userAttendee && !isEventInThePast && <LoadingButton loading={isSending} variant="contained" onClick={handleJoinEvent} disabled={event.status === "closed" || event.status === "cancelled" || isEventInThePast}>
-        {event.status === "open" && "¡Unete al evento!"}
+      {!userAttendee && !isEventInThePast && <LoadingButton fullWidth loading={isSending} variant="contained" onClick={handleJoinEvent} disabled={event.status === "closed" || event.status === "cancelled" || isEventInThePast}>
+        {event.status === "open" && "Unete al evento"}
         {event.status === "closed" && "Evento cerrado"}
         {event.status === "cancelled" && "Evento cancelado"}
       </LoadingButton>}
