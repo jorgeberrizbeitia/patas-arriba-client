@@ -8,9 +8,13 @@ html {
   font-size: 16px;
 }
 
+a {
+  color: #856329;
+}
+
 a:visited {
-  /* //* weird but with mui and rect-router-dom links */
-  color: #EFB665
+  /* //* weird but with mui and react-router-dom links */
+  color: #856329;
 }
 
 .remove-margin {
@@ -36,6 +40,8 @@ hr {
 .MuiAlert-root {
   /* //* To manually adjust the font size of all Alerts. It will use the same value as captions */
   font-size: 0.75rem !important;
+  border-radius: 12px !important;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent) !important;
 }
 
 .MuiButton-containedSizeSmall, .MuiButton-outlinedSizeSmall, .MuiButton-textSizeSmall {

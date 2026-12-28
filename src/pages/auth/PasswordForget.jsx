@@ -86,7 +86,7 @@ function PasswordForget() {
           Solicitar recuperación de contraseña
         </Typography>
 
-        <Typography variant="p" gutterBottom>
+        <Typography variant="body1" gutterBottom>
           Indica el correo electrónico de tu usuario. Ahí serán enviadas las instrucciones de recuperación de contraseña.
         </Typography>
 

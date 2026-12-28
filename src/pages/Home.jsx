@@ -21,7 +21,7 @@ function Home() {
 <img src={logo} alt="logo" width={"300px"}/>
 
       <Box mt={2}>
-        <Typography variant="body1" color="initial">En esta página podrás ver y participar en eventos de la fundación Patas Arriba</Typography>
+        <Typography variant="body1" color="initial">Plataforma de coordinación de voluntarios de la Fundación Patas Arriba</Typography>
       </Box>
 
       <Box width="100%" display="flex" flexDirection="column" justifyContent="space-evenly" height="200px">

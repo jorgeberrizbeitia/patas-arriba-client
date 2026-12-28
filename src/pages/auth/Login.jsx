@@ -158,9 +158,7 @@ function Login() {
         {serverError && <Alert sx={{mt: 2}} severity="error">{serverError}</Alert>}
       </Box>
 
-      <br />
-
-      <Link style={{marginBottom: "20px"}} to="/password-forget">¿Olvidaste tu contraseña?</Link>
+      <Link style={{marginTop: "32px", marginBottom: "12px", color: "#5B8DB8"}} to="/password-forget">¿Olvidaste tu contraseña?</Link>
       <Link style={{marginBottom: "20px"}} to="/signup">Si no tienes cuenta, registrate aqui</Link>
     </>
   );

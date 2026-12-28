@@ -76,7 +76,7 @@ function Message({message, type, handleDelete, eventOrCarGroup}) {
                 open={Boolean(anchorEl)}
                 onClose={handleMenuClose}
               >
-                <MenuItem onClick={() => handleDelete(message)}>Delete</MenuItem>
+                <MenuItem onClick={() => handleDelete(message)}>Eliminar</MenuItem>
               </Menu>
             </>
           )}
