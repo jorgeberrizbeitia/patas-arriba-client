@@ -53,7 +53,7 @@ function EventCarGroupInfoCard({myCarGroup}) {
           No tienes coche asignado para ir al evento
         </Typography>
 
-        <Alert sx={{my:2, width: "100%"}} severity="error" >
+        <Alert sx={{my:2, width: "100%", boxSizing: "border-box"}} severity="error" >
           Si 48 horas antes del evento no has seleccionado la forma de ir al evento, es posible que seas removido. ¡Asegurate de buscar coche disponible o indicar que vas en tu coche!
         </Alert>
 

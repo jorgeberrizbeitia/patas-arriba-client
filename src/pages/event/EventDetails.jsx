@@ -144,7 +144,7 @@ function EventDetails() {
         disabled={true}
         > este evento ya ha pasado</Button>}
 
-      {userAttendee && <Typography sx={{width: "100%"}} variant="h3" color="success.main">¡Ya estas apuntado al evento!</Typography>}
+      {userAttendee && <Alert severity="success" sx={{width: "100%", boxSizing: "border-box"}}>Ya estas apuntado al evento</Alert>}
 
       {(isAdmin || userAttendee) && <EventDescription event={event}/> }
 

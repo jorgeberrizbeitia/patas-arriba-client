@@ -52,7 +52,7 @@ function Message({message, type, handleDelete, eventOrCarGroup}) {
                 {isSender ? "Tú" : sender.username}
               </Typography>
               {/* <Typography component="span" variant="caption"> - </Typography> */}
-              {isOrganizer && <Typography variant="caption" style={{color: "#F39C12"}}> - organizador </Typography>}
+              {isOrganizer && <Typography variant="caption" style={{color: "#F39C12"}}> (organizador)</Typography>}
               {carOwner && <Typography variant="caption" style={{color: "#F39C12"}}> - conductor </Typography>}
               {isAdmin && !carOwner && !isOrganizer && <Typography variant="caption" style={{color: "#F39C12"}}> - admin </Typography>}
               {/* {(isAdmin || carOwner) && <Typography component="span" variant="caption"> - </Typography>} */}
