@@ -1,20 +1,18 @@
 import { useContext, useState } from 'react'
-import IconButton from '@mui/material/IconButton'
+import Button from '@mui/material/Button'
 import Box from '@mui/material/Box'
 import IconTextField from '@components/ui/IconTextField'
 import CloseIcon from '@mui/icons-material/Close';
 import CheckIcon from '@mui/icons-material/Check';
 import service from '@service/config';
 import { AuthContext } from '@context/auth.context';
-import Typography from '@mui/material/Typography'
 import CircularProgress from '@mui/material/CircularProgress';
-import Alert from '@mui/material/Alert';
 import { useNavigate } from 'react-router-dom';
 
 
 function UpdateSingleField({value, setPropertyToEdit, propertyToEdit}) {
 
-  const { loggedUser, setLoggedUser } = useContext(AuthContext)
+  const { setLoggedUser } = useContext(AuthContext)
   const navigate = useNavigate()
 
   const [ input, setInput ] = useState({value: value, error: null})
@@ -55,15 +53,13 @@ function UpdateSingleField({value, setPropertyToEdit, propertyToEdit}) {
           endAdornment: isUpdating && <CircularProgress size={35} />,
         } }}
       />
-      <Box>
-        <IconButton color={"success"} onClick={handleSubmit} disabled={isUpdating}>
-          <CheckIcon />
-          <Typography variant="icon">aceptar</Typography>
-        </IconButton>
-        <IconButton color={"error"} onClick={() => setPropertyToEdit(null)} disabled={isUpdating}>
-          <CloseIcon />
-          <Typography variant="icon">cancelar</Typography>
-        </IconButton>
+      <Box display="flex" gap={1} mt={1}>
+        <Button sx={{ flex: 1 }} variant="outlined" color="success" startIcon={<CheckIcon />} onClick={handleSubmit} disabled={isUpdating}>
+          Aceptar
+        </Button>
+        <Button sx={{ flex: 1 }} variant="outlined" color="error" startIcon={<CloseIcon />} onClick={() => setPropertyToEdit(null)} disabled={isUpdating}>
+          Cancelar
+        </Button>
       </Box>
     </Box>
   )

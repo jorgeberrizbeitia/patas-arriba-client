@@ -24,7 +24,7 @@ import CarGroupCollapse from "@components/car-group/CarGroupCollapse";
 
 function EventDetails() {
 
-  const { loggedUserId, isOrganizerOrAdmin, isAdmin } = useContext(AuthContext)
+  const { loggedUserId, isAdmin } = useContext(AuthContext)
   const navigate = useNavigate()
 
   const { eventId } = useParams() 
@@ -122,11 +122,12 @@ function EventDetails() {
       <EventCard event={event} fromDetails totalRoomAvailableInCarGroups={totalRoomAvailableInCarGroups}/>
 
       {(isAdmin || loggedUserId == event.owner._id) && <>
-        <Button 
+        <Button
+          fullWidth
           variant="contained"
-          color="primary" 
+          color="primary"
           onClick={() => navigate(`/event/${event._id}/manage`)}
-          > Gestiona los participantes</Button>
+        >Gestiona los participantes</Button>
           <hr />
       </>}
 
