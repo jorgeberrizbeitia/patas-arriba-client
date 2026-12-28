@@ -366,9 +366,7 @@ function Signup() {
         <Alert sx={{mt: 2}} severity="info">Luego de registrarte deberas contactar a algún admin u organizador para habilitar tu usuario y poder acceder</Alert>
       </Box>
 
-      <br />
-
-      <Link style={{marginBottom: "20px"}} to="/login">Si ya tienes cuenta, accede aqui</Link>
+      <Link style={{marginTop: "32px", marginBottom: "20px"}} to="/login">Si ya tienes cuenta, accede aqui</Link>
     </>
   );
 }

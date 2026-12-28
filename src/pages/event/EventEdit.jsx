@@ -53,34 +53,34 @@ function EventEdit() {
 
       <Typography variant="h5" color="initial" gutterBottom>¿Que quieres editar el evento?</Typography>
 
-      <Box display="flex" flexDirection="row" justifyContent="space-evenly">
+      <Box width="100%" display="flex" flexDirection="column" gap={1}>
 
-        <Button 
-          onClick={() => setEditType(1)} 
-          variant={editType === 1 ? "contained" : "outlined"} 
-          color="info" 
-          sx={{width: "20%", height: 60}}
-        > Info básica</Button>
+        <Button
+          fullWidth
+          onClick={() => setEditType(1)}
+          variant={editType === 1 ? "contained" : "outlined"}
+          color="info"
+        >Info básica</Button>
 
-        <Button 
-          onClick={() => setEditType(2)} 
-          variant={editType === 2 ? "contained" : "outlined"} 
-          color="info" 
-          sx={{width: "20%", height: 60}}
-        > Info org.</Button>
+        <Button
+          fullWidth
+          onClick={() => setEditType(2)}
+          variant={editType === 2 ? "contained" : "outlined"}
+          color="info"
+        >Info organización</Button>
 
-        <Button 
-          onClick={() => setEditType(3)} 
-          variant={editType === 3 ? "contained" : "outlined"} 
-          color="warning" 
-          sx={{width: "20%", height: 60}}
+        <Button
+          fullWidth
+          onClick={() => setEditType(3)}
+          variant={editType === 3 ? "contained" : "outlined"}
+          color="warning"
         >Estado</Button>
 
-        <Button 
-          onClick={() => setEditType(4)} 
-          variant={editType === 4 ? "contained" : "outlined"} 
-          color="error" 
-          sx={{width: "20%", height: 60}}
+        <Button
+          fullWidth
+          onClick={() => setEditType(4)}
+          variant={editType === 4 ? "contained" : "outlined"}
+          color="error"
         >Eliminar</Button>
 
       </Box>

@@ -3,7 +3,7 @@ function formatDate(date, type) {
   const createdAtDate = new Date(date);
   let options;
   if (type === "chat") {
-    options = { day: 'numeric', month: 'long', hour: 'numeric', minute: 'numeric' };
+    options = { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' };
   } else if (type === "event") {
     options = { weekday: 'long', year: 'numeric', month: 'long',day: 'numeric' }
   } else if (type === "member-since") {

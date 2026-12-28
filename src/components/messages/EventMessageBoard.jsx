@@ -142,19 +142,24 @@ function EventMessageBoard({eventOrCarGroup, messages, setMessages, type}) {
 
       <hr />
 
-      <Typography variant="h5" gutterBottom sx={{width: "100%"}}>
-        Mensajes del {type === "event" ? "evento" : "grupo de coche"}
-      </Typography>
+      <Box display="flex" alignItems="center" justifyContent="space-between" sx={{width: "100%"}}>
+        <Typography variant="h5">
+          Mensajes del {type === "event" ? "evento" : "grupo de coche"}
+        </Typography>
+        <IconButton onClick={fetchMessages} disabled={isSending} size="small">
+          <RefreshIcon fontSize="small"/>
+        </IconButton>
+      </Box>
 
-      <Alert severity='info' sx={{textAlign: "start"}}>Si tienes alguna duda, envía un mensaje y {type === "event" ? "alguno de los organizadores o participantes" : "el dueño del coche u otro pasajero"} te responderá. Recuerda refrescar o volver luego a la página para ver las respuestas.</Alert>
+      <Alert severity='info'>Si tienes alguna duda, envía un mensaje y {type === "event" ? "alguno de los organizadores o participantes" : "el dueño del coche u otro pasajero"} te responderá. Recuerda refrescar o volver luego a la página para ver las respuestas.</Alert>
 
-      <List ref={listRef} sx={{ height: 300, overflowY: 'auto', overflowX: "hidden", bgcolor: 'primary.lighterSaturation', borderRadius: 1, width: "100%"}}>
+      <List ref={listRef} sx={{ mt: 1.5, height: 300, overflowY: 'auto', overflowX: "hidden", bgcolor: 'primary.lighterSaturation', borderRadius: 2, border: '1.5px solid', borderColor: 'primary.lighter', width: "100%"}}>
         <Box>
           {messages.length === 0 && <Typography variant="body1" color="initial" sx={{pt: 1}}>No hay mensajes</Typography>}
 
           {messages.map((message) => {
-            return <Message 
-              key={message._id} 
+            return <Message
+              key={message._id}
               message={message}
               type={type}
               handleDelete={handleDelete}
@@ -164,13 +169,6 @@ function EventMessageBoard({eventOrCarGroup, messages, setMessages, type}) {
           )}
         </Box>
       </List>
-
-      <Box sx={{bgcolor: 'primary.lighterSaturation', width: "100%"}}>
-        <IconButton onClick={fetchMessages} disabled={isSending} sx={{width: 200, height: 50, p: 0, borderRadius: 2}}>
-          <RefreshIcon/>
-          <Typography variant="caption">refrescar mensajes</Typography>
-        </IconButton>
-      </Box>
 
       <Box display="flex" alignItems="center" sx={{width: "100%", pt: 1}}>
         <IconTextField
@@ -183,12 +181,12 @@ function EventMessageBoard({eventOrCarGroup, messages, setMessages, type}) {
           sx={{width: "80%"}}
         />
 
-        <Button 
-          variant="contained" 
-          disabled={isSending} 
-          onClick={handleSubmit} 
+        <Button
+          variant="contained"
+          disabled={isSending}
+          onClick={handleSubmit}
           size='medium'
-          sx={{width: "80px", height: "55px", ml: 1}}
+          sx={{ml: 1, px: 2.5, alignSelf: "stretch"}}
         >Enviar</Button>
       </Box>
 

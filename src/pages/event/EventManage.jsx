@@ -54,34 +54,34 @@ function EventManage() {
     
       <GoBack to={`/event/${eventId}`} caption="evento"/> 
 
-      <Typography variant="h4" color="text" gutterBottom>¿Como quieres gestionar los participantes del evento: {event.title}, de fecha: {formatDate(event.date)}?</Typography>
+      <Typography variant="h4" fontWeight={700} gutterBottom>{event.title}</Typography>
+      <Typography variant="body2" color="text.secondary" gutterBottom>{formatDate(event.date)}</Typography>
+      <Typography variant="h5" gutterBottom>¿Qué quieres gestionar?</Typography>
 
       {event.status !== "closed" && <Alert severity='warning'>Este evento no ha sido cerrado aun. Si un participante sale del evento la asistancia y tarea de ese usuario se perderá. Considera cerrar el evento <Link onClick={() => navigate(`/event/${event._id}/edit`)} >aqui</Link>  primero antes de asignar tareas y/o marcar la asistencia.</Alert>}
 
-      <br />
+      <Box width="100%" display="flex" flexDirection="column" gap={1} pb={2} mt={2}>
 
-      <Box display="flex" flexDirection="row" justifyContent="space-evenly" paddingBottom={2}>
-        
-        {event.hasCarOrganization && <Button 
-          onClick={() => setManageType(1)} 
-          variant={manageType === 1 ? "contained" : "outlined"} 
-          color="info" 
-          sx={{width: "32%", height: 60}}
-        > Participantes por coches</Button>}
-
-        {event.hasTaskAssignments && <Button 
-          onClick={() => setManageType(2)} 
-          variant={manageType === 2 ? "contained" : "outlined"} 
-          color="info" 
-          sx={{width: "32%", height: 60}}
-        > Asignar tareas</Button>}
-
-        <Button 
-          onClick={() => setManageType(3)} 
-          variant={manageType === 3 ? "contained" : "outlined"} 
+        {event.hasCarOrganization && <Button
+          fullWidth
+          onClick={() => setManageType(1)}
+          variant={manageType === 1 ? "contained" : "outlined"}
           color="info"
-          sx={{width: "32%", height: 60}}
-        > Marcar asistencia</Button>
+        >Participantes por coches</Button>}
+
+        {event.hasTaskAssignments && <Button
+          fullWidth
+          onClick={() => setManageType(2)}
+          variant={manageType === 2 ? "contained" : "outlined"}
+          color="info"
+        >Asignar tareas</Button>}
+
+        <Button
+          fullWidth
+          onClick={() => setManageType(3)}
+          variant={manageType === 3 ? "contained" : "outlined"}
+          color="info"
+        >Marcar asistencia</Button>
 
       </Box>
 

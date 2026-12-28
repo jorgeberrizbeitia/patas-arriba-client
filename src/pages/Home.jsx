@@ -18,18 +18,15 @@ function Home() {
   return (
     <>
 
-      <hr style={{maxWidth:"initial"}} />
-      {/* //* this will make the hr longer than the mui Container */}
-
-      <img src={logo} alt="logo" width={"300px"}/>
+<img src={logo} alt="logo" width={"300px"}/>
 
       <Box mt={2}>
-        <Typography variant="body1" color="initial">En esta página podrás ver y participar en eventos de la fundación Patas Arriba</Typography>
+        <Typography variant="body1" color="initial">Plataforma de coordinación de voluntarios de la Fundación Patas Arriba</Typography>
       </Box>
 
-      <Box display="flex" flexDirection="column" justifyContent="space-evenly" alignItems="center" height="200px">
-        <Button sx={{width: "150px"}} onClick={() => navigate("/signup")} variant="contained">Registrate</Button>
-        <Button sx={{width: "150px"}} onClick={() => navigate("/login")} variant="contained">Inicia Sesión</Button>
+      <Box width="100%" display="flex" flexDirection="column" justifyContent="space-evenly" height="200px">
+        <Button fullWidth size="large" onClick={() => navigate("/signup")} variant="contained">Registrate</Button>
+        <Button fullWidth size="large" onClick={() => navigate("/login")} variant="contained">Inicia Sesión</Button>
       </Box>
 
     </>

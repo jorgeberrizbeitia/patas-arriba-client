@@ -20,6 +20,14 @@ const theme = createTheme({
         root: { borderRadius: "20px" },
       },
     },
+    MuiButton: {
+      styleOverrides: {
+        root: { borderRadius: "20px", minHeight: 56 },
+      },
+      defaultProps: {
+        disableElevation: true,
+      },
+    },
   },
   typography: {
     h1: {
