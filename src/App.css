@@ -47,7 +47,7 @@ hr {
 
 .MuiAlert-icon {
   align-self: flex-start !important;
-  padding-top: 10px !important;
+  padding-top: 8px !important;
 }
 
 .MuiButton-containedSizeSmall, .MuiButton-outlinedSizeSmall, .MuiButton-textSizeSmall {
