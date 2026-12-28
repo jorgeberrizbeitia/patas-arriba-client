@@ -57,16 +57,16 @@ function EventCarGroupInfoCard({myCarGroup}) {
           Si 48 horas antes del evento no has seleccionado la forma de ir al evento, es posible que seas removido. ¡Asegurate de buscar coche disponible o indicar que vas en tu coche!
         </Alert>
 
-        <Box display="flex" justifyContent="space-evenly" width="100%">
+        <Box display="flex" gap={2} width="100%">
 
-          <Button variant="contained" color="info" sx={{width: "40%"}} onClick={() => navigate(`/event/${eventId}/add-car-group`)}>
+          <Button fullWidth variant="contained" color="info" onClick={() => navigate(`/event/${eventId}/add-car-group`)}>
             Voy con mi coche
           </Button>
 
-          <Button variant="contained" color="info" sx={{width: "40%"}} onClick={() => navigate(`/event/${eventId}/search-car-group`)}>
+          <Button fullWidth variant="contained" color="info" onClick={() => navigate(`/event/${eventId}/search-car-group`)}>
             Buscar coche
           </Button>
-          
+
         </Box>
       </>
     )
